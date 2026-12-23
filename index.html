@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7faf8">
+  <title>Hoshiko — Визуальный клиент для Minecraft</title>
+  <link rel="icon" type="image/png" href="src/assets/hoshiko-logo.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/css/styles.css?v=30">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <canvas class="hero-shader" id="hero-shader"></canvas>
+    <div class="ambient-vignette"></div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Hoshiko">
+        <img class="brand-mark" src="src/assets/hoshiko-logo.png?v=2" width="22" height="22" alt="" aria-hidden="true">
+        <span class="brand-name">Hoshiko</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="#features" data-nav="features">Возможности</a>
+        <a href="#shaders" data-nav="shaders">Шейдеры</a>
+        <a href="#download" data-nav="download">Скачать</a>
+        <a href="#updates" data-nav="updates">Сообщество</a>
+        <a href="#faq" data-nav="faq">Вопросы</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-header" href="#download">
+          <!-- Iconsax Bold: import-arrow-01 -->
+          <svg class="ix-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M16.8 9H12.75V13.44L14.82 11.37C14.97 11.22 15.16 11.15 15.35 11.15C15.54 11.15 15.73 11.22 15.88 11.37C16.17 11.66 16.17 12.14 15.88 12.43L12.53 15.78C12.24 16.07 11.76 16.07 11.47 15.78L8.12 12.43C7.83 12.14 7.83 11.66 8.12 11.37C8.41 11.08 8.89 11.08 9.18 11.37L11.25 13.44V9H7.2C4 9 2 11 2 14.2V16.79C2 20 4 22 7.2 22H16.79C19.99 22 21.99 20 21.99 16.8V14.2C22 11 20 9 16.8 9Z" fill="currentColor"/>
+            <path d="M12.75 2.75C12.75 2.34 12.41 2 12 2C11.59 2 11.25 2.34 11.25 2.75V9H12.75V2.75Z" fill="currentColor"/>
+          </svg>
+          <span>Скачать</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-container">
+        <div class="hero-copy">
+          <div class="hero-logo-slot" id="hero-logo-slot">
+            <img class="hero-logo" src="src/assets/hoshiko-logo.png?v=2" width="64" height="64" alt="Логотип Hoshiko">
+          </div>
+
+          <h1 class="hero-title">Кинематографичный свет для твоего Minecraft</h1>
+
+          <p class="hero-subtitle">
+            Собственные шейдеры, мягкий объёмный туман и аккуратный HUD с настройкой прямо в игре. Работает плавно, без аккаунтов и подписок.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#download">
+              <!-- Iconsax Bold: import-arrow-01 -->
+              <svg class="ix-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M16.8 9H12.75V13.44L14.82 11.37C14.97 11.22 15.16 11.15 15.35 11.15C15.54 11.15 15.73 11.22 15.88 11.37C16.17 11.66 16.17 12.14 15.88 12.43L12.53 15.78C12.24 16.07 11.76 16.07 11.47 15.78L8.12 12.43C7.83 12.14 7.83 11.66 8.12 11.37C8.41 11.08 8.89 11.08 9.18 11.37L11.25 13.44V9H7.2C4 9 2 11 2 14.2V16.79C2 20 4 22 7.2 22H16.79C19.99 22 21.99 20 21.99 16.8V14.2C22 11 20 9 16.8 9Z" fill="currentColor"/>
+                <path d="M12.75 2.75C12.75 2.34 12.41 2 12 2C11.59 2 11.25 2.34 11.25 2.75V9H12.75V2.75Z" fill="currentColor"/>
+              </svg>
+              <span>Скачать бесплатно</span>
+            </a>
+            <a class="btn btn-secondary" href="#shaders">Сравнить шейдеры</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-base" id="features">
+      <div class="container">
+        <div class="features-layout" id="features-layout">
+          <div class="section-intro features-intro" id="features-intro">
+            <h2 class="section-title">Что внутри клиента</h2>
+            <p class="section-desc">Графика, оптимизация и редактор интерфейса собраны в одном лаунчере без конфликтующих модов.</p>
+          </div>
+
+          <svg class="section-arrows" id="features-arrows" aria-hidden="true"></svg>
+
+          <div class="features-grid" id="features-grid">
+            <article class="feature-card spotlight-card">
+              <div class="feature-icon" aria-hidden="true">
+                <!-- Iconsax Bold: sun -->
+                <svg class="ix-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 19C15.866 19 19 15.866 19 12C19 8.13401 15.866 5 12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19Z" fill="currentColor"/>
+                  <path d="M12 22.96C11.45 22.96 11 22.55 11 22V21.92C11 21.37 11.45 20.92 12 20.92C12.55 20.92 13 21.37 13 21.92C13 22.47 12.55 22.96 12 22.96ZM19.14 20.14C18.88 20.14 18.63 20.04 18.43 19.85L18.3 19.72C17.91 19.33 17.91 18.7 18.3 18.31C18.69 17.92 19.32 17.92 19.71 18.31L19.84 18.44C20.23 18.83 20.23 19.46 19.84 19.85C19.65 20.04 19.4 20.14 19.14 20.14ZM4.86 20.14C4.6 20.14 4.35 20.04 4.15 19.85C3.76 19.46 3.76 18.83 4.15 18.44L4.28 18.31C4.67 17.92 5.3 17.92 5.69 18.31C6.08 18.7 6.08 19.33 5.69 19.72L5.56 19.85C5.37 20.04 5.11 20.14 4.86 20.14ZM22 13H21.92C21.37 13 20.92 12.55 20.92 12C20.92 11.45 21.37 11 21.92 11C22.47 11 22.96 11.45 22.96 12C22.96 12.55 22.55 13 22 13ZM2.08 13H2C1.45 13 1 12.55 1 12C1 11.45 1.45 11 2 11C2.55 11 3.04 11.45 3.04 12C3.04 12.55 2.63 13 2.08 13ZM19.01 5.99C18.75 5.99 18.5 5.89 18.3 5.7C17.91 5.31 17.91 4.68 18.3 4.29L18.43 4.16C18.82 3.77 19.45 3.77 19.84 4.16C20.23 4.55 20.23 5.18 19.84 5.57L19.71 5.7C19.52 5.89 19.27 5.99 19.01 5.99ZM4.99 5.99C4.73 5.99 4.48 5.89 4.28 5.7L4.15 5.56C3.76 5.17 3.76 4.54 4.15 4.15C4.54 3.76 5.17 3.76 5.56 4.15L5.69 4.28C6.08 4.67 6.08 5.3 5.69 5.69C5.5 5.89 5.24 5.99 4.99 5.99ZM12 3.04C11.45 3.04 11 2.63 11 2.08V2C11 1.45 11.45 1 12 1C12.55 1 13 1.45 13 2C13 2.55 12.55 3.04 12 3.04Z" fill="currentColor"/>
+                </svg>
+              </div>
+              <h3>Свои шейдеры и свет</h3>
+              <p>Мягкий туман, отражения в воде и ровные тени неба, которые сохраняют характер Minecraft.</p>
+            </article>
+
+            <article class="feature-card spotlight-card">
+              <div class="feature-icon" aria-hidden="true">
+                <!-- Iconsax Bold: speedometer -->
+                <svg class="ix-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M19.14 20.25C18.95 20.25 18.76 20.18 18.61 20.04C18.31 19.75 18.31 19.28 18.6 18.98C20.31 17.24 21.25 14.94 21.25 12.5C21.25 7.4 17.1 3.25 12 3.25C6.9 3.25 2.75 7.4 2.75 12.5C2.75 14.93 3.68 17.22 5.38 18.96C5.67 19.26 5.66 19.73 5.37 20.02C5.07 20.31 4.6 20.3 4.31 20.01C2.34 17.99 1.25 15.32 1.25 12.5C1.25 6.57 6.07 1.75 12 1.75C17.93 1.75 22.75 6.57 22.75 12.5C22.75 15.33 21.66 18.01 19.67 20.03C19.53 20.18 19.33 20.25 19.14 20.25Z" fill="currentColor"/>
+                  <path d="M12.0001 22.0002C14.143 22.0002 15.8801 20.2631 15.8801 18.1202C15.8801 15.9774 14.143 14.2402 12.0001 14.2402C9.85725 14.2402 8.12012 15.9774 8.12012 18.1202C8.12012 20.2631 9.85725 22.0002 12.0001 22.0002Z" fill="currentColor"/>
+                  <path d="M16 8.5C14.9 8.5 14 9.4 14 10.5V11.25C14 11.94 14.56 12.5 15.25 12.5H16C17.1 12.5 18 11.6 18 10.5C18 9.4 17.1 8.5 16 8.5Z" fill="currentColor"/>
+                </svg>
+              </div>
+              <h3>Стабильный FPS на слабых ПК</h3>
+              <p>Тяжёлые эффекты отключаются по одному прямо в игре. Без перезагрузки мира и падения кадра.</p>
+            </article>
+
+            <article class="feature-card spotlight-card">
+              <div class="feature-icon" aria-hidden="true">
+                <!-- Iconsax Bold: grid-2 -->
+                <svg class="ix-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M11.25 12.75V22H7.81C4.17 22 2 19.83 2 16.19V12.75H11.25Z" fill="currentColor"/>
+                  <path d="M22 7.81V11.25H12.75V2H16.19C19.83 2 22 4.17 22 7.81Z" fill="currentColor"/>
+                  <path d="M11.25 2V11.25H2V7.81C2 4.17 4.17 2 7.81 2H11.25Z" fill="currentColor"/>
+                  <path d="M22 12.75V16.19C22 19.83 19.83 22 16.19 22H12.75V12.75H22Z" fill="currentColor"/>
+                </svg>
+              </div>
+              <h3>Редактор HUD по сетке</h3>
+              <p>Координаты, броня, эффекты зелий и миникарта точно выравниваются и не перекрывают обзор.</p>
+            </article>
+
+            <article class="feature-card spotlight-card">
+              <div class="feature-icon" aria-hidden="true">
+                <!-- Iconsax Bold: candle-2 -->
+                <svg class="ix-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M22.75 17.5C22.75 17.91 22.41 18.25 22 18.25H15V18.5C15 20 14.1 20.5 13 20.5H7C5.9 20.5 5 20 5 18.5V18.25H2C1.59 18.25 1.25 17.91 1.25 17.5C1.25 17.09 1.59 16.75 2 16.75H5V16.5C5 15 5.9 14.5 7 14.5H13C14.1 14.5 15 15 15 16.5V16.75H22C22.41 16.75 22.75 17.09 22.75 17.5Z" fill="currentColor"/>
+                  <path d="M22.75 6.5C22.75 6.91 22.41 7.25 22 7.25H19V7.5C19 9 18.1 9.5 17 9.5H11C9.9 9.5 9 9 9 7.5V7.25H2C1.59 7.25 1.25 6.91 1.25 6.5C1.25 6.09 1.59 5.75 2 5.75H9V5.5C9 4 9.9 3.5 11 3.5H17C18.1 3.5 19 4 19 5.5V5.75H22C22.41 5.75 22.75 6.09 22.75 6.5Z" fill="currentColor"/>
+                </svg>
+              </div>
+              <h3>Профили под любую задачу</h3>
+              <p>Мгновенное переключение между настройками для PvP, строительства и записи роликов.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-deep" id="shaders">
+      <div class="container comparison-layout">
+        <div class="comparison-header">
+          <div class="section-intro comparison-intro">
+            <h2 class="section-title">Свет и туман в один клик</h2>
+            <p class="section-desc">Слева обычный рендер Minecraft, справа тот же кадр с базовым ночным профилем Hoshiko.</p>
+          </div>
+        </div>
+
+        <div class="compare-stage" id="compare-stage" style="--split: 50%;" role="region" aria-label="Сравнение обычного рендера и шейдеров">
+          <img class="compare-img compare-before" src="src/assets/shader-before.jpg" alt="Обычный рендер Minecraft без шейдеров" draggable="false">
+
+          <div class="compare-after-wrap">
+            <img class="compare-img compare-after" src="src/assets/shader-after.jpg" alt="Кадр Minecraft с профилем Hoshiko Ночь" draggable="false">
+            <div class="compare-grade-layer" aria-hidden="true"></div>
+          </div>
+
+          <div class="compare-line" aria-hidden="true"></div>
+          <button class="compare-handle" id="compare-handle" type="button" aria-label="Ползунок сравнения" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" role="slider">
+            <!-- Iconsax Bold: swap-horizontal-01 -->
+            <svg class="ix-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M16.19 2H7.81C4.17 2 2 4.17 2 7.81V16.18C2 19.83 4.17 22 7.81 22H16.18C19.82 22 21.99 19.83 21.99 16.19V7.81C22 4.17 19.83 2 16.19 2ZM17.69 14.05C17.65 14.14 17.6 14.22 17.53 14.29L14.58 17.24C14.43 17.39 14.24 17.46 14.05 17.46C13.86 17.46 13.67 17.39 13.52 17.24C13.23 16.95 13.23 16.47 13.52 16.18L15.19 14.51H7C6.59 14.51 6.25 14.17 6.25 13.76C6.25 13.35 6.59 13.01 7 13.01H17C17.1 13.01 17.19 13.03 17.29 13.07C17.47 13.15 17.62 13.29 17.7 13.48C17.77 13.66 17.77 13.86 17.69 14.05ZM17 10.99H7C6.9 10.99 6.81 10.97 6.71 10.93C6.53 10.85 6.38 10.71 6.3 10.52C6.22 10.34 6.22 10.13 6.3 9.95C6.35 9.86 6.4 9.78 6.47 9.71L9.42 6.76C9.71 6.47 10.19 6.47 10.48 6.76C10.77 7.05 10.77 7.53 10.48 7.82L8.81 9.49H17C17.41 9.49 17.75 9.83 17.75 10.24C17.75 10.65 17.41 10.99 17 10.99Z" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-base" id="download">
+      <div class="container download-layout" id="download-layout">
+        <div class="section-intro" id="download-intro">
+          <h2 class="section-title">Скачать Hoshiko бесплатно</h2>
+          <p class="section-desc">Все профили освещения и редактор HUD открыты сразу после запуска. Платить ни за что не нужно.</p>
+        </div>
+
+        <svg class="section-arrows" id="download-arrows" aria-hidden="true"></svg>
+
+        <div class="download-cards" id="download-cards">
+          <div class="download-primary-card spotlight-card">
+            <div class="download-primary-top">
+              <div class="download-info">
+                <div class="download-icon" aria-hidden="true">
+                  <!-- Iconsax Bold: monitor -->
+                  <svg class="ix-icon" width="26" height="26" viewBox="0 0 24 24" fill="none">
+                    <path d="M17.56 2H6.41C3.98 2 2 3.98 2 6.41V12.91V13.11C2 15.55 3.98 17.52 6.41 17.52H10.25C10.8 17.52 11.25 17.97 11.25 18.52V19.49C11.25 20.04 10.8 20.49 10.25 20.49H7.83C7.42 20.49 7.08 20.83 7.08 21.24C7.08 21.65 7.41 22 7.83 22H16.18C16.59 22 16.93 21.66 16.93 21.25C16.93 20.84 16.59 20.5 16.18 20.5H13.76C13.21 20.5 12.76 20.05 12.76 19.5V18.53C12.76 17.98 13.21 17.53 13.76 17.53H17.57C20.01 17.53 21.98 15.55 21.98 13.12V12.92V6.42C21.97 3.98 19.99 2 17.56 2Z" fill="currentColor"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="download-card-title">Лаунчер для Windows</div>
+                  <div class="download-card-sub tabular">Hoshiko-Setup-2.4.1.exe · Win 10/11 · Fabric 1.21.4</div>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-download" data-action="download-exe">
+                <!-- Iconsax Bold: import-arrow-01 -->
+                <svg class="ix-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M16.8 9H12.75V13.44L14.82 11.37C14.97 11.22 15.16 11.15 15.35 11.15C15.54 11.15 15.73 11.22 15.88 11.37C16.17 11.66 16.17 12.14 15.88 12.43L12.53 15.78C12.24 16.07 11.76 16.07 11.47 15.78L8.12 12.43C7.83 12.14 7.83 11.66 8.12 11.37C8.41 11.08 8.89 11.08 9.18 11.37L11.25 13.44V9H7.2C4 9 2 11 2 14.2V16.79C2 20 4 22 7.2 22H16.79C19.99 22 21.99 20 21.99 16.8V14.2C22 11 20 9 16.8 9Z" fill="currentColor"/>
+                  <path d="M12.75 2.75C12.75 2.34 12.41 2 12 2C11.59 2 11.25 2.34 11.25 2.75V9H12.75V2.75Z" fill="currentColor"/>
+                </svg>
+                <span>Скачать</span>
+              </button>
+            </div>
+
+            <div class="download-note">
+              <div class="download-note-left">
+                <!-- Iconsax Bold: shield-tick -->
+                <svg class="ix-icon accent-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M18.54 4.11984L13.04 2.05984C12.47 1.84984 11.54 1.84984 10.97 2.05984L5.47005 4.11984C4.41005 4.51984 3.55005 5.75984 3.55005 6.88984V14.9898C3.55005 15.7998 4.08005 16.8698 4.73005 17.3498L10.23 21.4598C11.2 22.1898 12.79 22.1898 13.76 21.4598L19.26 17.3498C19.91 16.8598 20.4401 15.7998 20.4401 14.9898V6.88984C20.4501 5.75984 19.59 4.51984 18.54 4.11984ZM15.48 9.71984L11.18 14.0198C11.03 14.1698 10.84 14.2398 10.65 14.2398C10.46 14.2398 10.27 14.1698 10.12 14.0198L8.52005 12.3998C8.23005 12.1098 8.23005 11.6298 8.52005 11.3398C8.81005 11.0498 9.29005 11.0498 9.58005 11.3398L10.66 12.4198L14.43 8.64984C14.72 8.35984 15.2 8.35984 15.49 8.64984C15.78 8.93984 15.78 9.42984 15.48 9.71984Z" fill="currentColor"/>
+                </svg>
+                <span>Сам подтягивает библиотеки Fabric и свежие обновления</span>
+              </div>
+              <button type="button" class="hash-copy-btn tabular" data-action="copy-hash">
+                <span>Проверить SHA-256</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="download-manual-row spotlight-card">
+            <div class="download-info">
+              <div class="download-icon is-muted" aria-hidden="true">
+                <!-- Iconsax Bold: box -->
+                <svg class="ix-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M20.21 7.81945L12.51 12.2795C12.2 12.4595 11.81 12.4595 11.49 12.2795L3.78997 7.81945C3.23997 7.49945 3.09997 6.74945 3.51997 6.27945C3.80997 5.94945 4.13997 5.67945 4.48997 5.48945L9.90997 2.48945C11.07 1.83945 12.95 1.83945 14.11 2.48945L19.53 5.48945C19.88 5.67945 20.21 5.95945 20.5 6.27945C20.9 6.74945 20.76 7.49945 20.21 7.81945Z" fill="currentColor"/>
+                  <path d="M11.43 14.1409V20.9609C11.43 21.7209 10.66 22.2209 9.97998 21.8909C7.91998 20.8809 4.44998 18.9909 4.44998 18.9909C3.22998 18.3009 2.22998 16.5609 2.22998 15.1309V9.97086C2.22998 9.18086 3.05998 8.68086 3.73998 9.07086L10.93 13.2409C11.23 13.4309 11.43 13.7709 11.43 14.1409Z" fill="currentColor"/>
+                  <path d="M12.5701 14.1409V20.9609C12.5701 21.7209 13.3401 22.2209 14.0201 21.8909C16.0801 20.8809 19.5501 18.9909 19.5501 18.9909C20.7701 18.3009 21.7701 16.5609 21.7701 15.1309V9.97086C21.7701 9.18086 20.9401 8.68086 20.2601 9.07086L13.0701 13.2409C12.7701 13.4309 12.5701 13.7709 12.5701 14.1409Z" fill="currentColor"/>
+                </svg>
+              </div>
+              <div>
+                <div class="download-manual-title">Ручная установка (JAR)</div>
+                <div class="download-manual-sub">Для сборок в Modrinth, Prism Launcher или MultiMC</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-jar" data-action="download-jar">
+              <!-- Iconsax Bold: document-download -->
+              <svg class="ix-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20.5 10.19H17.61C15.24 10.19 13.31 8.26 13.31 5.89V3C13.31 2.45 12.86 2 12.31 2H8.07C4.99 2 2.5 4 2.5 7.57V16.43C2.5 20 4.99 22 8.07 22H15.93C19.01 22 21.5 20 21.5 16.43V11.19C21.5 10.64 21.05 10.19 20.5 10.19ZM12.28 15.78L10.28 17.78C10.21 17.85 10.12 17.91 10.03 17.94C9.94 17.98 9.85 18 9.75 18C9.65 18 9.56 17.98 9.47 17.94C9.39 17.91 9.31 17.85 9.25 17.79C9.24 17.78 9.23 17.78 9.23 17.77L7.23 15.77C6.94 15.48 6.94 15 7.23 14.71C7.52 14.42 8 14.42 8.29 14.71L9 15.44V11.25C9 10.84 9.34 10.5 9.75 10.5C10.16 10.5 10.5 10.84 10.5 11.25V15.44L11.22 14.72C11.51 14.43 11.99 14.43 12.28 14.72C12.57 15.01 12.57 15.49 12.28 15.78Z" fill="currentColor"/>
+                <path d="M17.4299 8.81048C18.3799 8.82048 19.6999 8.82048 20.8299 8.82048C21.3999 8.82048 21.6999 8.15048 21.2999 7.75048C19.8599 6.30048 17.2799 3.69048 15.7999 2.21048C15.3899 1.80048 14.6799 2.08048 14.6799 2.65048V6.14048C14.6799 7.60048 15.9199 8.81048 17.4299 8.81048Z" fill="currentColor"/>
+              </svg>
+              <span>Скачать JAR</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-deep" id="updates">
+      <div class="container updates-layout">
+        <aside class="community-col">
+          <h2 class="section-title">Сообщество</h2>
+          <div class="community-card spotlight-card">
+            <p class="community-desc">Новости релизов, готовые конфиги шейдеров и быстрая помощь с запуском.</p>
+            <div class="community-links">
+              <button type="button" class="community-link" data-action="open-tg">
+                <span class="community-link-left">
+                  <!-- Iconsax Bold: send-2 -->
+                  <svg class="ix-icon secondary-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M16.1401 2.95907L7.11012 5.95907C1.04012 7.98907 1.04012 11.2991 7.11012 13.3191L9.79012 14.2091L10.6801 16.8891C12.7001 22.9591 16.0201 22.9591 18.0401 16.8891L21.0501 7.86907C22.3901 3.81907 20.1901 1.60907 16.1401 2.95907ZM16.4601 8.33907L12.6601 12.1591C12.5101 12.3091 12.3201 12.3791 12.1301 12.3791C11.9401 12.3791 11.7501 12.3091 11.6001 12.1591C11.3101 11.8691 11.3101 11.3891 11.6001 11.0991L15.4001 7.27907C15.6901 6.98907 16.1701 6.98907 16.4601 7.27907C16.7501 7.56907 16.7501 8.04907 16.4601 8.33907Z" fill="currentColor"/>
+                  </svg>
+                  <span>Telegram-канал</span>
+                </span>
+                <!-- Iconsax Bold: export-arrow-02 -->
+                <svg class="ix-icon muted-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M16.19 2H7.81C4.17 2 2 4.17 2 7.81V16.18C2 19.83 4.17 22 7.81 22H16.18C19.82 22 21.99 19.83 21.99 16.19V7.81C22 4.17 19.83 2 16.19 2ZM17.25 12.33C17.25 12.74 16.91 13.08 16.5 13.08C16.09 13.08 15.75 12.74 15.75 12.33V9.31L8.03 17.03C7.88 17.18 7.69 17.25 7.5 17.25C7.31 17.25 7.12 17.18 6.97 17.03C6.68 16.74 6.68 16.26 6.97 15.97L14.69 8.25H11.67C11.26 8.25 10.92 7.91 10.92 7.5C10.92 7.09 11.26 6.75 11.67 6.75H16.5C16.91 6.75 17.25 7.09 17.25 7.5V12.33Z" fill="currentColor"/>
+                </svg>
+              </button>
+
+              <button type="button" class="community-link" data-action="open-discord">
+                <span class="community-link-left">
+                  <!-- Simple Icons: discord -->
+                  <svg class="ix-icon secondary-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.011c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" fill="currentColor"/>
+                  </svg>
+                  <span>Сервер Discord</span>
+                </span>
+                <!-- Iconsax Bold: export-arrow-02 -->
+                <svg class="ix-icon muted-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M16.19 2H7.81C4.17 2 2 4.17 2 7.81V16.18C2 19.83 4.17 22 7.81 22H16.18C19.82 22 21.99 19.83 21.99 16.19V7.81C22 4.17 19.83 2 16.19 2ZM17.25 12.33C17.25 12.74 16.91 13.08 16.5 13.08C16.09 13.08 15.75 12.74 15.75 12.33V9.31L8.03 17.03C7.88 17.18 7.69 17.25 7.5 17.25C7.31 17.25 7.12 17.18 6.97 17.03C6.68 16.74 6.68 16.26 6.97 15.97L14.69 8.25H11.67C11.26 8.25 10.92 7.91 10.92 7.5C10.92 7.09 11.26 6.75 11.67 6.75H16.5C16.91 6.75 17.25 7.09 17.25 7.5V12.33Z" fill="currentColor"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-base" id="faq">
+      <div class="container faq-layout">
+        <div class="section-intro faq-intro">
+          <h2 class="section-title">Частые вопросы</h2>
+          <p class="section-desc">Если что-то не запускается, загляните в Telegram или Discord. Поможем с настройкой.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button class="faq-trigger" type="button" aria-expanded="true">
+              <span>Потянет ли слабый ПК?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <!-- Iconsax Bold: minus-circle -->
+                <svg class="ix-icon icon-minus" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2C6.49 2 2 6.49 2 12C2 17.51 6.49 22 12 22C17.51 22 22 17.51 22 12C22 6.49 17.51 2 12 2ZM15.92 12.75H7.92C7.51 12.75 7.17 12.41 7.17 12C7.17 11.59 7.51 11.25 7.92 11.25H15.92C16.33 11.25 16.67 11.59 16.67 12C16.67 12.41 16.34 12.75 15.92 12.75Z" fill="currentColor"/>
+                </svg>
+                <!-- Iconsax Bold: add-circle -->
+                <svg class="ix-icon icon-plus" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2C6.49 2 2 6.49 2 12C2 17.51 6.49 22 12 22C17.51 22 22 17.51 22 12C22 6.49 17.51 2 12 2ZM16 12.75H12.75V16C12.75 16.41 12.41 16.75 12 16.75C11.59 16.75 11.25 16.41 11.25 16V12.75H8C7.59 12.75 7.25 12.41 7.25 12C7.25 11.59 7.59 11.25 8 11.25H11.25V8C11.25 7.59 11.59 7.25 12 7.25C12.41 7.25 12.75 7.59 12.75 8V11.25H16C16.41 11.25 16.75 11.59 16.75 12C16.75 12.41 16.41 12.75 16 12.75Z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>Да. В меню есть лёгкий режим: он выключает отражения и упрощает тени, так что кадр держится ровно даже на встроенной графике.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>На каких версиях Minecraft работает Hoshiko?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg class="ix-icon icon-minus" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2C6.49 2 2 6.49 2 12C2 17.51 6.49 22 12 22C17.51 22 22 17.51 22 12C22 6.49 17.51 2 12 2ZM15.92 12.75H7.92C7.51 12.75 7.17 12.41 7.17 12C7.17 11.59 7.51 11.25 7.92 11.25H15.92C16.33 11.25 16.67 11.59 16.67 12C16.67 12.41 16.34 12.75 15.92 12.75Z" fill="currentColor"/>
+                </svg>
+                <svg class="ix-icon icon-plus" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2C6.49 2 2 6.49 2 12C2 17.51 6.49 22 12 22C17.51 22 22 17.51 22 12C22 6.49 17.51 2 12 2ZM16 12.75H12.75V16C12.75 16.41 12.41 16.75 12 16.75C11.59 16.75 11.25 16.41 11.25 16V12.75H8C7.59 12.75 7.25 12.41 7.25 12C7.25 11.59 7.59 11.25 8 11.25H11.25V8C11.25 7.59 11.59 7.25 12 7.25C12.41 7.25 12.75 7.59 12.75 8V11.25H16C16.41 11.25 16.75 11.59 16.75 12C16.75 12.41 16.41 12.75 16 12.75Z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>Основная сборка работает на Fabric 1.21.4. Архивные релизы для прошлых версий доступны через ручную установку JAR.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Нужно ли регистрироваться или вводить ключ?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg class="ix-icon icon-minus" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2C6.49 2 2 6.49 2 12C2 17.51 6.49 22 12 22C17.51 22 22 17.51 22 12C22 6.49 17.51 2 12 2ZM15.92 12.75H7.92C7.51 12.75 7.17 12.41 7.17 12C7.17 11.59 7.51 11.25 7.92 11.25H15.92C16.33 11.25 16.67 11.59 16.67 12C16.67 12.41 16.34 12.75 15.92 12.75Z" fill="currentColor"/>
+                </svg>
+                <svg class="ix-icon icon-plus" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2C6.49 2 2 6.49 2 12C2 17.51 6.49 22 12 22C17.51 22 22 17.51 22 12C22 6.49 17.51 2 12 2ZM16 12.75H12.75V16C12.75 16.41 12.41 16.75 12 16.75C11.59 16.75 11.25 16.41 11.25 16V12.75H8C7.59 12.75 7.25 12.41 7.25 12C7.25 11.59 7.59 11.25 8 11.25H11.25V8C11.25 7.59 11.59 7.25 12 7.25C12.41 7.25 12.75 7.59 12.75 8V11.25H16C16.41 11.25 16.75 11.59 16.75 12C16.75 12.41 16.41 12.75 16 12.75Z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>Нет. Скачиваете лаунчер или JAR и сразу играете, без аккаунтов, ключей и платных подписок.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Можно ли заходить на обычные серверы?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg class="ix-icon icon-minus" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2C6.49 2 2 6.49 2 12C2 17.51 6.49 22 12 22C17.51 22 22 17.51 22 12C22 6.49 17.51 2 12 2ZM15.92 12.75H7.92C7.51 12.75 7.17 12.41 7.17 12C7.17 11.59 7.51 11.25 7.92 11.25H15.92C16.33 11.25 16.67 11.59 16.67 12C16.67 12.41 16.34 12.75 15.92 12.75Z" fill="currentColor"/>
+                </svg>
+                <svg class="ix-icon icon-plus" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2C6.49 2 2 6.49 2 12C2 17.51 6.49 22 12 22C17.51 22 22 17.51 22 12C22 6.49 17.51 2 12 2ZM16 12.75H12.75V16C12.75 16.41 12.41 16.75 12 16.75C11.59 16.75 11.25 16.41 11.25 16V12.75H8C7.59 12.75 7.25 12.41 7.25 12C7.25 11.59 7.59 11.25 8 11.25H11.25V8C11.25 7.59 11.59 7.25 12 7.25C12.41 7.25 12.75 7.59 12.75 8V11.25H16C16.41 11.25 16.75 11.59 16.75 12C16.75 12.41 16.41 12.75 16 12.75Z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>Да, клиент меняет только графику и интерфейс на вашей стороне и совместим с обычными серверами Minecraft.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Совместим ли со своими ресурс-паками и модами?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg class="ix-icon icon-minus" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2C6.49 2 2 6.49 2 12C2 17.51 6.49 22 12 22C17.51 22 22 17.51 22 12C22 6.49 17.51 2 12 2ZM15.92 12.75H7.92C7.51 12.75 7.17 12.41 7.17 12C7.17 11.59 7.51 11.25 7.92 11.25H15.92C16.33 11.25 16.67 11.59 16.67 12C16.67 12.41 16.34 12.75 15.92 12.75Z" fill="currentColor"/>
+                </svg>
+                <svg class="ix-icon icon-plus" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2C6.49 2 2 6.49 2 12C2 17.51 6.49 22 12 22C17.51 22 22 17.51 22 12C22 6.49 17.51 2 12 2ZM16 12.75H12.75V16C12.75 16.41 12.41 16.75 12 16.75C11.59 16.75 11.25 16.41 11.25 16V12.75H8C7.59 12.75 7.25 12.41 7.25 12C7.25 11.59 7.59 11.25 8 11.25H11.25V8C11.25 7.59 11.59 7.25 12 7.25C12.41 7.25 12.75 7.59 12.75 8V11.25H16C16.41 11.25 16.75 11.59 16.75 12C16.75 12.41 16.41 12.75 16 12.75Z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>Да, Hoshiko работает поверх Fabric. Можно добавлять свои ресурс-паки и совместимые клиентские моды в Modrinth, Prism или MultiMC.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-deep cta-section">
+      <div class="container">
+        <div class="cta-banner spotlight-card">
+          <div class="cta-copy">
+            <h2 class="cta-title">Попробуйте Hoshiko в своём мире</h2>
+            <p class="cta-desc">Установщик для Windows 10 и 11. Все настройки доступны сразу и бесплатно.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="#download">
+              <!-- Iconsax Bold: import-arrow-01 -->
+              <svg class="ix-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M16.8 9H12.75V13.44L14.82 11.37C14.97 11.22 15.16 11.15 15.35 11.15C15.54 11.15 15.73 11.22 15.88 11.37C16.17 11.66 16.17 12.14 15.88 12.43L12.53 15.78C12.24 16.07 11.76 16.07 11.47 15.78L8.12 12.43C7.83 12.14 7.83 11.66 8.12 11.37C8.41 11.08 8.89 11.08 9.18 11.37L11.25 13.44V9H7.2C4 9 2 11 2 14.2V16.79C2 20 4 22 7.2 22H16.79C19.99 22 21.99 20 21.99 16.8V14.2C22 11 20 9 16.8 9Z" fill="currentColor"/>
+                <path d="M12.75 2.75C12.75 2.34 12.41 2 12 2C11.59 2 11.25 2.34 11.25 2.75V9H12.75V2.75Z" fill="currentColor"/>
+              </svg>
+              <span>Скачать бесплатно</span>
+            </a>
+            <a class="btn btn-jar btn-cta-tg" href="#updates">
+              <!-- Iconsax Bold: send-2 -->
+              <svg class="ix-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M16.1401 2.95907L7.11012 5.95907C1.04012 7.98907 1.04012 11.2991 7.11012 13.3191L9.79012 14.2091L10.6801 16.8891C12.7001 22.9591 16.0201 22.9591 18.0401 16.8891L21.0501 7.86907C22.3901 3.81907 20.1901 1.60907 16.1401 2.95907ZM16.4601 8.33907L12.6601 12.1591C12.5101 12.3091 12.3201 12.3791 12.1301 12.3791C11.9401 12.3791 11.7501 12.3091 11.6001 12.1591C11.3101 11.8691 11.3101 11.3891 11.6001 11.0991L15.4001 7.27907C15.6901 6.98907 16.1701 6.98907 16.4601 7.27907C16.7501 7.56907 16.7501 8.04907 16.4601 8.33907Z" fill="currentColor"/>
+              </svg>
+              <span>Telegram</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <a class="brand brand-sm" href="#top">
+          <img class="brand-mark" src="src/assets/hoshiko-logo.png?v=2" width="18" height="18" alt="" aria-hidden="true">
+          <span class="brand-name-sm">Hoshiko</span>
+        </a>
+
+        <nav class="footer-nav" aria-label="Ссылки в подвале">
+          <a href="#features">Возможности</a>
+          <a href="#shaders">Шейдеры</a>
+          <a href="#download">Скачать</a>
+          <a href="#updates">Сообщество</a>
+          <a href="#faq">Вопросы</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 Hoshiko Client · Fabric 1.21.4 · Не связан с Mojang AB и Microsoft</p>
+        <div class="footer-legal">
+          <a href="#top">Условия использования</a>
+          <a href="#top">Конфиденциальность</a>
+        </div>
+      </div>
+
+      <p class="footer-credit">
+        <a href="https://t.me/alexpochmak" target="_blank" rel="noopener noreferrer">Разработано и задизайнено <span>AlexPochmak</span></a>
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="src/js/hero-shader.js?v=27" defer></script>
+  <script src="src/js/main.js?v=29" defer></script>
+</body>
+</html>
